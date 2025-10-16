@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Empleado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 8px; width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 4px; }
+        .btn { margin-top: 15px; padding: 10px 20px; background: #28A745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Editar Empleado</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Nombre:</label>
+        <input type="text" name="nombre" value="{{ empleado.nombre }}" required>
+
+        <label>Edad:</label>
+        <input type="number" name="edad" value="{{ empleado.edad }}" required>
+
+        <label>Cargo:</label>
+        <input type="text" name="cargo" value="{{ empleado.cargo }}" required>
+
+        <label>Teléfono:</label>
+        <input type="text" name="telefono" value="{{ empleado.telefono }}" required>
+
+        <label>Sueldo:</label>
+        <input type="number" name="sueldo" step="0.01" value="{{ empleado.sueldo }}" required>
+
+        <button type="submit" class="btn">Actualizar</button>
+    </form>
+</body>
+</html>
